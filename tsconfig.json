@@ -1,16 +1,17 @@
 {
   "compilerOptions": {
-    "skipLibCheck": true,
-    "noErrorTruncation": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "resolveJsonModule": true,
-    "lib": ["esnext", "dom"],
-    "moduleResolution": "node",
-    "target": "esnext",
+    "target": "ES2020",
     "module": "commonjs",
-    "baseUrl": ".",
-    "types": ["node"]
+    "lib": ["es2020", "DOM"],
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "outDir": "dist",
+    "resolveJsonModule": true,
+    "types": ["node", "playwright", "@cucumber/cucumber"]
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
 }

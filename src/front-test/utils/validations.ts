@@ -1,26 +1,16 @@
-import { Page } from "@playwright/test";
-import { LocatorType } from "./types";
+import { Page, expect } from '@playwright/test';
+import { ContactFormLocators } from '../locators/contactFormLocators';
 
-export const validateElementIsDisabled = async (page: Page, element: LocatorType) => {
-  return await page.getByRole(element).isDisabled();
+export async function expectSuccess(page: Page) {
+  const success = page.locator(ContactFormLocators.successMessage);
+  await expect(success).toBeVisible({ timeout: 5000 });
+  const text = await success.textContent();
+  expect(text?.toLowerCase()).toContain('gracias');
 }
 
-export const valiteElementIsEditable = async (page: Page, element: LocatorType) => {
-  return await page.getByRole(element).isEditable();
-}
-
-export const validateItemIsHidden = async (page: Page, element: LocatorType) => {
-  return await page.getByRole(element).isHidden();
-}
-
-export const validateItemIsVisible = async (page: Page, element: LocatorType) => {
-  return await page.getByRole(element).isVisible();
-}
-
-export const validateLocatorIsVisible = async (page: Page, element: LocatorType) => {
-  await page.getByRole(element).isVisible();
-}
-
-export const validateFirstLocator = async (page: Page, element: string, textValue: string) => {
-  await page.locator(element).filter({ hasText: textValue }).first();
+export async function expectFieldError(page: Page, field: string) {
+  const errorLocators = ContactFormLocators.errors;
+  const locator = errorLocators[field.toLowerCase() as keyof typeof errorLocators];
+  const error = page.locator(locator);
+  await expect(error).toBeVisible({ timeout: 5000 });
 }
